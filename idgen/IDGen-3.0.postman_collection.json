@@ -1,0 +1,53 @@
+{
+	"info": {
+		"_postman_id": "f017c203-9ece-4c87-9c04-270f2504bd23",
+		"name": "IDGen-3.0",
+		"schema": "https://schema.getpostman.com/json/collection/v2.0.0/collection.json",
+		"_exporter_id": "35025473",
+		"_collection_link": "https://orange-crescent-418337.postman.co/workspace/digit3.0~8b9c2224-29cd-4eee-a007-89e233ffe6b4/collection/35025473-f017c203-9ece-4c87-9c04-270f2504bd23?action=share&source=collection_link&creator=35025473"
+	},
+	"item": [
+		{
+			"name": "Register Template",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "X-Client-ID",
+						"value": "550e8400-e29b-41d4-a716-446655440000",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"templateId\": \"orgId\",\n    \"config\": {\n        \"template\": \"{ORG}-{DATE:yyyyMMdd}-{SEQ}-{RAND}\",\n        \"sequence\": {\n            \"scope\": \"daily\",\n            \"start\": 1,\n            \"padding\": {\n                \"length\": 4,\n                \"char\": \"0\"\n            }\n        },\n        \"random\": {\n            \"length\": 2,\n            \"charset\": \"A-Z0-9\"\n        }\n    }\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": "http://localhost:8100/idgen/v1/template"
+			},
+			"response": []
+		},
+		{
+			"name": "Generate ID",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"templateId\": \"orgId\",\n    \"variables\": {\n        \"ORG\": \"PG\"\n    }\n}"
+				},
+				"url": "http://localhost:8100/idgen/v1/generate"
+			},
+			"response": []
+		}
+	]
+}

@@ -1,0 +1,558 @@
+openapi: 3.0.0
+info:
+  title: eGov HRMS API
+  description: API for Human Resource Management System
+  version: 1.0.0
+servers:
+  - url: /egov-hrms/api
+paths:
+  /employees/_create:
+    post:
+      summary: Create employees
+      description: Create one or more employees
+      tags:
+        - employees
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeRequest'
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /employees/_update:
+    post:
+      summary: Update employees
+      description: Update one or more employees
+      tags:
+        - employees
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EmployeeRequest'
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /employees/_search:
+    post:
+      summary: Search employees
+      description: Search for employees based on specified criteria
+      tags:
+        - employees
+      parameters:
+        - name: tenantId
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: codes
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+        - name: uuids
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+        - name: departments
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+        - name: designations
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+        - name: offset
+          in: query
+          schema:
+            type: integer
+        - name: limit
+          in: query
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestInfo'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /employees/_count:
+    post:
+      summary: Count employees
+      description: Get the total count of employees
+      tags:
+        - employees
+      parameters:
+        - name: tenantId
+          in: query
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestInfo'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EmployeeCountResponse'
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /health:
+    get:
+      summary: Health check
+      description: Check the health of the service
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  service:
+                    type: string
+components:
+  schemas:
+    EmployeeRequest:
+      type: object
+      properties:
+        RequestInfo:
+          $ref: '#/components/schemas/RequestInfo'
+        Employees:
+          type: array
+          items:
+            $ref: '#/components/schemas/Employee'
+    EmployeeResponse:
+      type: object
+      properties:
+        ResponseInfo:
+          $ref: '#/components/schemas/ResponseInfo'
+        Employees:
+          type: array
+          items:
+            $ref: '#/components/schemas/Employee'
+        TotalCount:
+          type: integer
+          format: int64
+    EmployeeCountResponse:
+      type: object
+      properties:
+        ResponseInfo:
+          $ref: '#/components/schemas/ResponseInfo'
+        EmployeeCount:
+          $ref: '#/components/schemas/EmployeeCount'
+    ErrorResponse:
+      type: object
+      properties:
+        ResponseInfo:
+          $ref: '#/components/schemas/ResponseInfo'
+        Errors:
+          type: array
+          items:
+            $ref: '#/components/schemas/Error'
+    RequestInfo:
+      type: object
+      properties:
+        apiId:
+          type: string
+        ver:
+          type: string
+        ts:
+          type: integer
+          format: int64
+        action:
+          type: string
+        did:
+          type: string
+        key:
+          type: string
+        msgId:
+          type: string
+        authToken:
+          type: string
+        userInfo:
+          $ref: '#/components/schemas/UserInfo'
+    ResponseInfo:
+      type: object
+      properties:
+        apiId:
+          type: string
+        ver:
+          type: string
+        ts:
+          type: integer
+          format: int64
+        resMsgId:
+          type: string
+        msgId:
+          type: string
+        status:
+          type: string
+    UserInfo:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+        userName:
+          type: string
+        name:
+          type: string
+        mobileNumber:
+          type: string
+        emailId:
+          type: string
+        type:
+          type: string
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/Role'
+        tenantId:
+          type: string
+    Role:
+      type: object
+      properties:
+        # Add role properties here
+    Employee:
+      type: object
+      properties:
+        id:
+          type: integer
+          format: int64
+        uuid:
+          type: string
+        code:
+          type: string
+        tenantId:
+          type: string
+        employeeStatus:
+          type: string
+        employeeType:
+          type: string
+        dateOfAppointment:
+          type: integer
+          format: int64
+        IsActive:
+          type: boolean
+        reActivateEmployee:
+          type: boolean
+        jurisdictions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Jurisdiction'
+        assignments:
+          type: array
+          items:
+            $ref: '#/components/schemas/Assignment'
+        serviceHistory:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceHistory'
+        education:
+          type: array
+          items:
+            $ref: '#/components/schemas/EducationalQualification'
+        tests:
+          type: array
+          items:
+            $ref: '#/components/schemas/DepartmentalTest'
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/EmployeeDocument'
+        deactivationDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/DeactivationDetails'
+        reactivationDetails:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReactivationDetails'
+        user:
+          $ref: '#/components/schemas/User'
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    Jurisdiction:
+      type: object
+      properties:
+        uuid:
+          type: string
+        hierarchy:
+          type: string
+        boundaryType:
+          type: string
+        boundary:
+          type: string
+        tenantId:
+          type: string
+        isActive:
+          type: boolean
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    Assignment:
+      type: object
+      properties:
+        uuid:
+          type: string
+        position:
+          type: integer
+          format: int64
+        department:
+          type: string
+        designation:
+          type: string
+        fromDate:
+          type: integer
+          format: int64
+        toDate:
+          type: integer
+          format: int64
+        govtOrderNumber:
+          type: string
+        reportingTo:
+          type: string
+        isHOD:
+          type: boolean
+        isCurrentAssignment:
+          type: boolean
+        tenantId:
+          type: string
+        isActive:
+          type: boolean
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    ServiceHistory:
+      type: object
+      properties:
+        uuid:
+          type: string
+        serviceStatus:
+          type: string
+        serviceFrom:
+          type: integer
+          format: int64
+        serviceTo:
+          type: integer
+          format: int64
+        orderNumber:
+          type: string
+        isCurrentPosition:
+          type: boolean
+        location:
+          type: string
+        tenantId:
+          type: string
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    EducationalQualification:
+      type: object
+      properties:
+        uuid:
+          type: string
+        qualification:
+          type: string
+        stream:
+          type: string
+        yearOfPassing:
+          type: integer
+          format: int64
+        university:
+          type: string
+        remarks:
+          type: string
+        isActive:
+          type: boolean
+        tenantId:
+          type: string
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    DepartmentalTest:
+      type: object
+      properties:
+        uuid:
+          type: string
+        test:
+          type: string
+        yearOfPassing:
+          type: integer
+          format: int64
+        remarks:
+          type: string
+        isActive:
+          type: boolean
+        tenantId:
+          type: string
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    EmployeeDocument:
+      type: object
+      properties:
+        uuid:
+          type: string
+        documentId:
+          type: string
+        documentName:
+          type: string
+        referenceType:
+          type: string
+        referenceId:
+          type: string
+        tenantId:
+          type: string
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    DeactivationDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+        reasonForDeactivation:
+          type: string
+        effectiveFrom:
+          type: integer
+          format: int64
+        orderNo:
+          type: string
+        remarks:
+          type: string
+        tenantId:
+          type: string
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    ReactivationDetails:
+      type: object
+      properties:
+        uuid:
+          type: string
+        reasonForReactivation:
+          type: string
+        effectiveFrom:
+          type: integer
+          format: int64
+        orderNo:
+          type: string
+        remarks:
+          type: string
+        tenantId:
+          type: string
+        auditDetails:
+          $ref: '#/components/schemas/AuditDetails'
+    User:
+      type: object
+      properties:
+        # Add user properties here
+    AuditDetails:
+      type: object
+      properties:
+        createdBy:
+          type: string
+        createdTime:
+          type: integer
+          format: int64
+        lastModifiedBy:
+          type: string
+        lastModifiedTime:
+          type: integer
+          format: int64
+    EmployeeCount:
+      type: object
+      properties:
+        totalEmployee:
+          type: string
+        activeEmployee:
+          type: string
+        inactiveEmployee:
+          type: string
+    Error:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        description:
+          type: string
+        params:
+          type: object

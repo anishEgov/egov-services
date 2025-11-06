@@ -1,0 +1,10 @@
+DROP TABLE IF EXISTS eg_hrms_reactivationdetails CASCADE;
+DROP TABLE IF EXISTS eg_hrms_deactivationdetails CASCADE;
+DROP TABLE IF EXISTS eg_hrms_empdocuments CASCADE;
+DROP TABLE IF EXISTS eg_hrms_departmentaltests CASCADE;
+DROP TABLE IF EXISTS eg_hrms_educationaldetails CASCADE;
+DROP TABLE IF EXISTS eg_hrms_servicehistory CASCADE;
+DROP TABLE IF EXISTS eg_hrms_jurisdiction CASCADE;
+DROP TABLE IF EXISTS eg_hrms_assignment CASCADE;
+DROP TABLE IF EXISTS eg_hrms_employee CASCADE;
+DROP SEQUENCE IF EXISTS EG_HRMS_POSITION;
